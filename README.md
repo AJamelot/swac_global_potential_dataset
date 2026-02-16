@@ -18,10 +18,10 @@ All processing scripts use relative paths to ensure reproducibility.
 ## Repository structure
 
 ```
-bathymetric_profile/        Bathymetric cross-shore profiles (TXT) + README
+bathymetric_profile/        Bathymetric cross-shore profiles (TXT)
 climatology/                Input climatologies (NetCDF)
 maps/                       Pre-generated visualization maps (PNG/GIF)
-metrics/                    Aggregated summary tables (CSV) + README
+metrics/                    Aggregated summary tables (CSV)
 pipeline_length/            SWAC pipeline length datasets (TXT)
 scripts/                    Processing and plotting scripts (MATLAB/Python)
 seawater_intake_depth/      Isotherm depth matrices (MATLAB .mat)
@@ -132,6 +132,7 @@ MATLAB:
 Python:
 - `plot_world_map.py`
 - `plot_zoom_maps.py`
+- `generate_all_gifs.py`
 
 Scripts use relative paths and are designed to be executed from within the `scripts/` directory.
 
