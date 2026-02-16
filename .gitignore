@@ -1,0 +1,28 @@
+# ======================
+# Large datasets
+# ======================
+climatology/*.nc
+bathymetric_profile/*.txt
+pipeline_length/*.txt
+seawater_intake_depth/*.mat
+
+# ======================
+# Python cache
+# ======================
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# ======================
+# MATLAB temporary files
+# ======================
+*.asv
+*.autosave
+*.m~
+
+# ======================
+# System files
+# ======================
+.DS_Store
+Thumbs.db
+desktop.ini

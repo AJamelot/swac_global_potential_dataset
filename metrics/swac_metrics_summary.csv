@@ -1,0 +1,84 @@
+Temperature 5.0degC :;US;Asia;Europe
+Coastline point increase rate (%);100;100;100
+Average length reduction (km);0;0;0
+Standard deviation of length reduction (km);0;0;0
+Temperature 5.5degC :;US;Asia;Europe
+Coastline point increase rate (%);120,927321633066;111,878194008158;153,433433433433
+Average length reduction (km);0,740581378006232;0,704321899960922;0,808010457123796
+Standard deviation of length reduction (km);0,92569559811078;0,959454447309298;1,74992975689953
+Temperature 6.0degC :;US;Asia;Europe
+Coastline point increase rate (%);140,411196037178;121,763014362292;203,243243243243
+Average length reduction (km);1,24947667989453;1,2498252766922;1,54839749082416
+Standard deviation of length reduction (km);1,2049349821285;1,25333309649811;2,44307972027986
+Temperature 6.5degC :;US;Asia;Europe
+Coastline point increase rate (%);172,579829023409;134,101458108678;299,386052719386
+Average length reduction (km);1,69002613790716;1,72620239948728;2,24584419085753
+Standard deviation of length reduction (km);1,43060960351569;1,49660855640787;2,93611425086766
+Temperature 7.0degC :;US;Asia;Europe
+Coastline point increase rate (%);222,517244134331;145,181052401269;403,436770103437
+Average length reduction (km);2,02973688443817;2,1302561547901;2,84897752419087
+Standard deviation of length reduction (km);1,60094885512976;1,68797018993406;3,21764654946755
+Temperature 7.5degC :;US;Asia;Europe
+Coastline point increase rate (%);249,671096433993;155,394064419335;647,587587587588
+Average length reduction (km);2,34580408021945;2,48735026609185;3,3802788321655
+Standard deviation of length reduction (km);1,77794233613225;1,83856257035306;3,4163067644598
+Temperature 8.0degC :;US;Asia;Europe
+Coastline point increase rate (%);273,578524061892;163,015925109788;880,480480480481
+Average length reduction (km);2,62935887820598;2,7475907582996;3,91419285666601
+Standard deviation of length reduction (km);1,94526951060942;1,87258744106358;3,56648681397487
+Temperature 8.5degC :;US;Asia;Europe
+Coastline point increase rate (%);288,694772164372;171,144920061888;867,967967967968
+Average length reduction (km);2,82101540639664;3,00417126130438;4,63543707144726
+Standard deviation of length reduction (km);1,96998603003776;1,90364841007923;3,81113740277465
+Temperature 9.0degC :;US;Asia;Europe
+Coastline point increase rate (%);310,495619057765;180,400706393486;638,705372038705
+Average length reduction (km);2,9557585903446;3,26275734518004;4,52033282894737
+Standard deviation of length reduction (km);1,92501737076643;1,97445150592767;4,10618812488259
+Temperature 9.5degC :;US;Asia;Europe
+Coastline point increase rate (%);324,898133106075;188,603153765609;610,497163830497
+Average length reduction (km);3,09534555792269;3,5395906042408;NaN
+Standard deviation of length reduction (km);1,93899517191773;2,01862951929474;NaN
+Temperature 10.0degC :;US;Asia;Europe
+Coastline point increase rate (%);300,876188447096;199,067779392689;829,329329329329
+Average length reduction (km);3,27234085161718;3,75597512264958;NaN
+Standard deviation of length reduction (km);2,0112136481769;2,06811840384862;NaN
+Temperature 10.5degC :;US;Asia;Europe
+Coastline point increase rate (%);317,427894218222;210,924093956585;529,329329329329
+Average length reduction (km);3,44873279749883;3,92348349532448;NaN
+Standard deviation of length reduction (km);2,081362168978;2,11441005382673;NaN
+Temperature 11.0degC :;US;Asia;Europe
+Coastline point increase rate (%);332,168632986231;225,656774032225;397,037037037037
+Average length reduction (km);3,61794707412224;4,11155909402211;NaN
+Standard deviation of length reduction (km);2,15800331177696;2,13619184260958;NaN
+Temperature 11.5degC :;US;Asia;Europe
+Coastline point increase rate (%);344,054435537564;237,765483613859;351,811811811812
+Average length reduction (km);3,77750786342759;4,28064217408013;NaN
+Standard deviation of length reduction (km);2,22517500838209;2,17015925004277;NaN
+Temperature 12.0degC :;US;Asia;Europe
+Coastline point increase rate (%);363,330581373672;250,520418209949;369,122455789122
+Average length reduction (km);3,92959205633336;4,42712250029205;NaN
+Standard deviation of length reduction (km);2,29132697977641;2,2075864380019;NaN
+Temperature 12.5degC :;US;Asia;Europe
+Coastline point increase rate (%);377,006045433966;265,560973322706;308,141474808141
+Average length reduction (km);4,07647110920511;4,56250935245286;NaN
+Standard deviation of length reduction (km);2,35788461279316;2,23803365997483;NaN
+Temperature 13.0degC :;US;Asia;Europe
+Coastline point increase rate (%);364,369224213694;277,815806335662;386,746746746747
+Average length reduction (km);4,21709895400964;4,69938718905701;NaN
+Standard deviation of length reduction (km);2,41439641830494;2,2551313464214;NaN
+Temperature 13.5degC :;US;Asia;Europe
+Coastline point increase rate (%);369,740871927348;286,359729320018;599,225892559226
+Average length reduction (km);4,33418417665335;4,83435771816461;NaN
+Standard deviation of length reduction (km);2,44936892732831;2,26736440039889;NaN
+Temperature 14.0degC :;US;Asia;Europe
+Coastline point increase rate (%);375,024634477616;290,230046728242;854,581247914581
+Average length reduction (km);4,46455048128935;4,93998725754788;NaN
+Standard deviation of length reduction (km);2,50011384741327;2,29430293799406;NaN
+Temperature 14.5degC :;US;Asia;Europe
+Coastline point increase rate (%);391,341979813044;290,887992873552;1167,17384050717
+Average length reduction (km);4,58575470483799;5,02867668671807;NaN
+Standard deviation of length reduction (km);2,54170617419324;2,31224683928235;NaN
+Temperature 15.0degC :;US;Asia;Europe
+Coastline point increase rate (%);399,557910996298;294,446528201041;1360,1001001001
+Average length reduction (km);4,70953131848317;5,12795601861486;NaN
+Standard deviation of length reduction (km);2,58075756556639;2,33994687298596;NaN
