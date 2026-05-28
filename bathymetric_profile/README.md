@@ -1,4 +1,164 @@
-## Data availability
+# Bathymetric cross-shore profiles
+
+
+This is a tool is using BASH script so can be run on any Linux OS.
+
+-----------------------------------------------------------------------
+## Requirements
+
+* GMT 6+
+* Linux Operating System ( should have the system tool awk already installed)
+* GEBCO dataset downloaded from [https://www.gebco.net/data-products/gridded-bathymetry-data](here)
+
+
+-----------------------------------------------------------------------
+## Usage
+
+Check available options
+
+```
+./extractProfiles.bash --help
+```
+
+```
+ GMT 6.4.0 is available
+ GNU Awk 5.1.0, API: 3.0 (GNU MPFR 4.1.0-p9, GNU MP 6.2.0) is available
+-------------------------
+Usage: ./extractProfiles.bash [options]
+
+Options:
+  --year       <YEAR/INTEGER> ... Year to process [default 2026)
+  --outputdir  <FILE> ........... Output dir path [default ./output]
+  --gebcodir   <DIR> ............ GEBCO root directory path ( where GEBCO_<YEAR>.nc have been saved) 
+                                  [default /home/jamelot/Documents/GEBCO/GEBCO_2026]
+  --gebco      <FILE> ........... GEBCO file directly to use [default: /home/jamelot/Documents/GEBCO/GEBCO_2026/GEBCO_2026.nc] 
+  --domain     <minLON/maxLON/minLAT/maxLAT> Extraction zone [default: -180/180/-40/40]
+  --proflength <INTEGER> ........ Total profile length in KM to extract  [default 30]
+  --profres    <INTEGER/FLOAT> .. Profile sampling in KM to extract depth from GEBCO  [default and min 0.3]
+  --coaststep  <INTEGER> ........ Distance step in KM along coast to extract profiles [default 20]
+  --mindepth   <INTEGER> ........ Depth are negative values, so give the minimal requested depth you 
+                                  want to select relevant cross profiles. [default: -950 m]
+
+  -h, --help   .................. Show this help message
+
+Example:
+
+  Extract orthogonal bathymetry/topography profile every 10 km along coastline, 
+  each profile has a total length of 20km meaning 10 km towards ocean and 10 km towards land.
+  Also each profiles will be extracted with the default spatial resolution of 0.3 meters
+
+  ./extractProfiles.bash --year 2024 --gebco /data/GEBCO/GEBCO_2024.nc --domain -180/180/-60/60  --proflength 20 --coaststep 10 
+
+--------------------------
+
+```
+
+-----------------------------------------------------------------------
+## Processing
+
+Coastline is extracted from GMT6 database in order to avoid any bias from input GEBCO dataset and also in order to compare the dataset.
+
+User can define the distance between each profile along the coastline to be extracted.
+
+Be aware that it can generate huge file size, as an example
+- Domain of interest = -180/180/-40/40
+- Profile length = 30 km with a dx = 300 m
+- Profile extrated every 20 km along coast
+
+This will generate a *203M* ascii file containing all profiles.
+
+Below an example of stdout running the program.
+```
+ GMT 6.4.0 is available
+ awk GNU Awk 5.1.0, API: 3.0 (GNU MPFR 4.1.0-p9, GNU MP 6.2.0) is available
+----------------------------------------------
+ STEP 1. -- COASTLINE EXTRACTION           ...
+----------------------------------------------
+ + Generate an ocean mask from GMT (high resolution level) ocean = 0 / others = 1
+ + Extract the coarser coastline (from a 0.01 deg resolution) by checking contour 1
+ + Resample the coastline point to every  km
+ * Coastline constructed for domain : -180/180/-40/40
+coastline_20km.xy: N = 47836	<-179.995/179.995>	<-39.995/39.995>	<1/1>
+----------------------------------------------
+ STEP 2. -- DEPTH/TOPO PROFILE EXTRACTION  ...
+----------------------------------------------
+ + Extracting all the orthogonal depth profile on each contour points...
+ + Extraction finished.
+----------------------------------------------
+ STEP 3. -- DEPTH/TOPO PROFILE ANALYSIS    ...
+----------------------------------------------
+ Analysis of ./output/profilesGEBCO2026_res0.3km_length30km_every20km.txt ...
+ + Total number of profiles : 47836
+ + Number of points per profiles : 101/51
+ Total Profiles Available: 47836
+    *  Rejected profiles: 22763 (47.59%)
+    * WITH SWAC capacity: 3874 (8.10%/all) -> (15.45%)
+    *   NO SWAC capacity: 21199 (44.32%/all) -> (84.55%)
+
+----------------------------------------------
+ STEP 4. -- PLOT RESULTS ...
+----------------------------------------------
+gnuplot 5.4 patchlevel 3 is available
+ Begin to plot ....
+ Convert PS file to ./output/SWAC_availability_GEBCO2026.png ...
+```
+
+-----------------------------------------------------------------------
+## Example of quick analysis
+
+We check by using a user defined minimal depth (see --mindepth -950) if the profile reach at least a depth <= $mindepth (-950 m as default).
+If non , we consider a no availbility of implementation, below an example of this quick and rough analysis :
+
+
+```
+----------------------------------------------
+ STEP 3. -- DEPTH/TOPO PROFILE ANALYSIS    ...
+----------------------------------------------
+ Analysis of ./output/profilesGEBCO2026_res0.3km_length30km_every20km.txt ...
+ + Total number of profiles : 47836
+ + Number of points per profiles : 101/51
+ Total Profiles Available: 47836
+    *  Rejected profiles: 22763 (47.59%)
+    * WITH SWAC capacity: 3874 (8.10%/all) -> (15.45%)
+    *   NO SWAC capacity: 21199 (44.32%/all) -> (84.55%)
+```
+Rejected profiles are the ones with an issue in the length or values, as you can see in this configuration 47.59 % of the cross profiles have been rejected. This value will decrease if you are using a higher coastline resolution with cross profiles extracted every 10 km, See below for comparison :
+
+```
+----------------------------------------------
+ STEP 3. -- DEPTH/TOPO PROFILE ANALYSIS    ...
+----------------------------------------------
+ Analysis of ./output/profilesGEBCO2026_res0.3km_length30km_every10km.txt ...
+ + Total number of profiles : 73679
+ + Number of points per profiles : 101/51
+ Total Profiles Available: 73679
+    *  Rejected profiles: 20736 (28.14%)
+    * WITH SWAC capacity: 7983 (10.83%/all) -> (15.08%)
+    *   NO SWAC capacity: 44960 (61.02%/all) -> (84.92%)
+```
+
+-----------------------------------------------------------------------
+## Output files description
+
+Below an example for output files after running the example below
+
+```
+./extractProfiles.bash --year 2026 --coaststep 20 --proflength 30 --gebco /data/GEBCO_2026.nc
+```
+
+
+```
+$> ls -C1 output/
+profilesGEBCO2026_res0.3km_length30km_every20km.txt
+SWAC_analyis_GEBCO2026_res0.3km_length30km_every20km.txt
+SWAC_Deep-950mProfiles_GEBCO2026_res0.3km_length30km_every20km.txt
+SWAC_availability_GEBCO2026.png
+SWAC_availability_GEBCO2026_selected_stacked_profiles.png
+```
+
+
+-----------------------------------------------------------------------
+## Pre-computed Data availability
 
 ⚠ Large data files are not stored directly in this GitHub repository.
 
@@ -10,7 +170,6 @@ After downloading the archive, extract its contents and place the files in this 
 The processing and visualization scripts used to generate these datasets are available on GitHub:  
 https://github.com/ksanjivy/swac_global_potential_dataset
 
-# Bathymetric cross-shore profiles
 
 This folder contains bathymetric cross-shore profiles extracted perpendicular to the coastline and used to characterize offshore depth gradients.
 
