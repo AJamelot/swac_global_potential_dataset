@@ -1,7 +1,7 @@
 # Bathymetric cross-shore profiles
 
 
-This is a tool is using BASH script so can be run on any Linux OS.
+This tool is using BASH script so can be run on any Linux OS.
 
 -----------------------------------------------------------------------
 ## Requirements
@@ -122,19 +122,40 @@ If non , we consider a no availbility of implementation, below an example of thi
     * WITH SWAC capacity: 3874 (8.10%/all) -> (15.45%)
     *   NO SWAC capacity: 21199 (44.32%/all) -> (84.55%)
 ```
-Rejected profiles are the ones with an issue in the length or values, as you can see in this configuration 47.59 % of the cross profiles have been rejected. This value will decrease if you are using a higher coastline resolution with cross profiles extracted every 10 km, See below for comparison :
+Rejected profiles are the ones with an issue in the length or values, as you can see in this configuration 47.59 % of the cross profiles have been rejected. This value will decrease if you are using a higher coastline resolution with cross profiles extracted every 10 km or les, See below another example for comparison :
 
 ```
+$> ./extractProfiles.bash --year 2026 --coaststep 1 --outputdir europe --domain -15/43/30/60
+ GMT 6.4.0 is available
+ GNU Awk 5.1.0, API: 3.0 (GNU MPFR 4.1.0-p9, GNU MP 6.2.0) is available
+----------------------------------------------
+ STEP 1. -- COASTLINE EXTRACTION           ...
+----------------------------------------------
+ *** File coastline_1km.xy already generated, skipping this step. ***
+coastline_1km.xy: N = 110378	<-13.695/41.7830436692>	<30.005/59.9950000392>	<1/1>
+----------------------------------------------
+ STEP 2. -- DEPTH/TOPO PROFILE EXTRACTION  ...
+----------------------------------------------
+ *** Depth & Topo profiles haven been already generated ***
+ Check the file europe/profilesGEBCO2026_res0.3km_length30km_every1km.txt
 ----------------------------------------------
  STEP 3. -- DEPTH/TOPO PROFILE ANALYSIS    ...
 ----------------------------------------------
- Analysis of ./output/profilesGEBCO2026_res0.3km_length30km_every10km.txt ...
- + Total number of profiles : 73679
+ Analysis of europe/profilesGEBCO2026_res0.3km_length30km_every1km.txt ...
+ + Total number of profiles : 110378
  + Number of points per profiles : 101/51
- Total Profiles Available: 73679
-    *  Rejected profiles: 20736 (28.14%)
-    * WITH SWAC capacity: 7983 (10.83%/all) -> (15.08%)
-    *   NO SWAC capacity: 44960 (61.02%/all) -> (84.92%)
+ *** Quick SWAC Analysis for Deep Depth profiles and selection done ***
+ Total Profiles Available: 110378
+    *  Rejected profiles: 543 (0.49%)
+    * WITH SWAC capacity: 5989 (5.43%/all) -> (5.45%)
+    *   NO SWAC capacity: 103846 (94.08%/all) -> (94.55%)
+
+----------------------------------------------
+ STEP 4. -- PLOT RESULTS ...
+----------------------------------------------
+gnuplot 5.4 patchlevel 3 is available
+ Begin to plot ....
+ Convert PS file to europe/SWAC_availability_GEBCO2026.png ...
 ```
 
 -----------------------------------------------------------------------
