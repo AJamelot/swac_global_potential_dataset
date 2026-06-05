@@ -16,7 +16,7 @@ RESd=0.01 # Intermediate degree resolution to extract coastline ~ 2km
 PROFLENGTH=30 # km
 PROFRES=0.3 # km
 COASTSTEP=20 # km Distance step along coast to extratct a depth/topo/profile
-DOMAIN=-180/180/-40/40 # Degrees lon_min/lon_max/lat_min/lat_max
+DOMAIN=-180/180/-60/60 # Degrees lon_min/lon_max/lat_min/lat_max
 TMPDIR=./tmp # Temporary files ( can beremoved after extraction completed
 OUTPUT=./output # Directory for final outputs
 MINDEPTH=-950 # Min Depth to enable a SWAC capability profile
@@ -422,10 +422,6 @@ fi
 
 
 ## PLOT RESULTS
-gmt set PS_MEDIA 1920x1300 MAP_FRAME_TYPE plain MAP_FRAME_WIDTH 0.1p  MAP_TITLE_OFFSET -0.2c
-gmt set PS_PAGE_ORIENTATION landscape
-gmt set MAP_LOGO_POS TL/1.5c/0.4c FORMAT_TIME_STAMP "Study using GEBCO $YEAR - A.Jamelot"
-gmt set FONT_LABEL Helvetica-Narrow FONT_TITLE 14p,Helvetica FONT_ANNOT_SECONDARY Helvetica-Narrow FONT_ANNOT_PRIMARY Helvetica-Narrow
 ## PALETTE V3 VERT JAUNE ORANGE ROUGE FOR COASTAL IMPACT
 cat << fin > $TMPDIR/gSWAC.cpt
 -0.5	212	0	0	0.5	212	0	0   L ;No
@@ -435,20 +431,23 @@ B	156	238	255
 F	204     0       204
 N	128	128	128
 fin
-echo " Begin to plot ...."
-# BEGIN GMT 6
-# Sub tropical domain
+echo " Begin to plot map ...."
+
 uplimit=$(echo $DOMAIN|sed -e 's/\// /g'|awk '{print $4}')
 botlimit=$(echo $DOMAIN|sed -e 's/\// /g'|awk '{print $3}')
-
+RD=$(echo $DOMAIN|sed -e 's/\// /g'|awk '{print $1"/"$2"/"$3-5"/"$4+5}')
+PROJ=$(echo $RD|sed -e 's/\// /g'|awk '{printf("M%d/%d",($2-$1)/2,($4-$3)/2)}')
+# BEGIN GMT 6
 gmt begin $outfile ps
-gmt coast -R-180/180/-60/60 -JQ200/0/55c -Clightblue -Swhite -D$res -W- -t30% -X1c -Y1c -Ba30f10 -BWSne+t"Global SWAC pipe "$(echo "(${PROFLENGTH}/2.0)"|bc)" km length implementation capacity between $uplimit N $botlimit S using GEBCO $YEAR" --MAP_ANNOT_OFFSET_PRIMARY=0.05i --FONT_ANNOT_PRIMARY=12p,Helvetica-Narrow,black --PS_PAGE_ORIENTATION=landscape
+gmt set PS_MEDIA A0 MAP_FRAME_TYPE plain MAP_FRAME_WIDTH 0.1p  MAP_TITLE_OFFSET -0.2c
+gmt set PS_PAGE_ORIENTATION landscape
+gmt set MAP_LOGO_POS TL/1.5c/0.4c FORMAT_TIME_STAMP "Study using GEBCO $YEAR - A.Jamelot"
+gmt set FONT_LABEL Helvetica-Narrow FONT_TITLE 14p,Helvetica FONT_ANNOT_SECONDARY Helvetica-Narrow FONT_ANNOT_PRIMARY Helvetica-Narrow
+gmt coast -R$RD -J${PROJ}/30c -Clightblue -Slightblue -Di -W- -N1 -t30% -X1.5c -Y1c -Ba30f10 -BWSne+t"Global SWAC pipe "$(echo "(${PROFLENGTH}/2.0)"|bc)" km length implementation capacity using GEBCO $YEAR" --MAP_ANNOT_OFFSET_PRIMARY=0.05i --FONT_ANNOT_PRIMARY=12p,Helvetica-Narrow,black --PS_PAGE_ORIENTATION=landscape
 gmt coast -Ggray -Di -W- -t80%
 gmt coast -W0.03p -Di
 
 # Sub tropical domain
-uplimit=$(echo $DOMAIN|sed -e 's/\// /g'|awk '{print $4}')
-botlimit=$(echo $DOMAIN|sed -e 's/\// /g'|awk '{print $3}')
 cat > $TMPDIR/upperline.txt<<EOF
 0 $uplimit
 180 $uplimit
