@@ -164,17 +164,16 @@ gnuplot 5.4 patchlevel 3 is available
 Below an example for output files after running the example below
 
 ```
-./extractProfiles.bash --year 2026 --coaststep 20 --proflength 30 --gebco /data/GEBCO_2026.nc
+./extractProfiles.bash --year 2026 --coaststep 20 --proflength 30 --gebco /data/GEBCO_2026.nc --outputdir world
 ```
-
-
 ```
-$> ls -C1 output/
-profilesGEBCO2026_res0.3km_length30km_every20km.txt
-SWAC_analyis_GEBCO2026_res0.3km_length30km_every20km.txt
-SWAC_Deep-950mProfiles_GEBCO2026_res0.3km_length30km_every20km.txt
-SWAC_availability_GEBCO2026.png
-SWAC_availability_GEBCO2026_selected_stacked_profiles.png
+$> ls -C1 world/
+profilesGEBCO2026_res0.3km_length30km_every20km.txt ...................# All raw profiles extracted from GEBCO.
+SWAC_Deep-950mProfiles_GEBCO2026_res0.3km_length30km_every20km.txt ....# Only the profiles with a SWAC capability based on a
+                                                                       # quick test if along the profile a minimal depth (default -950m)
+								       # is reachable.
+SWAC_analyis_GEBCO2026_res0.3km_length30km_every20km.txt ..............# A 3 columns files that contains LON, LAT, SWACC-APABILITY.
+SWAC_availability_GEBCO2026.png                          ..............# A simple map of the quick analysis results.
 ```
 
 
